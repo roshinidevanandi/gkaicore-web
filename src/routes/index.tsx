@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import heroImg from "@/assets/banner-animation.svg";
 import HeroSection from "@/components/home/hero";
 import TrustSection from "@/components/home/trust";

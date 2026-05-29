@@ -9,7 +9,7 @@ export default function Services(){
       <section className="border-t border-border/60 bg-card/20">
         <div className="mx-auto max-w-7xl px-6 py-24">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl">
+            <h2 className="text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl">
               Our{" "}
               <span className="text-cyan-400">
                 Services

@@ -25,7 +25,7 @@ export default function DataIntelligenceCTA() {
         <div className="text-center max-w-3xl">
 
           {/* TITLE */}
-          <h1 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
+          <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
   Transform Your Data Into{" "}
   <span className="text-cyan-400 drop-shadow-lg">
     Actionable Intelligence

@@ -27,13 +27,8 @@ export function SiteHeader() {
         
         {/* LOGO */}
         <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[image:var(--gradient-accent)] font-display text-lg font-bold text-primary-foreground">
-            GK
-          </div>
-
           <div className="leading-tight">
-            <div className="font-display text-base font-bold">GK</div>
-            <div className="-mt-1 text-xs text-primary">AI Core</div>
+            <img className="h-16 w-auto" src="/logos/ailabs-logo.png"/>
           </div>
         </Link>
 

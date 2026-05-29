@@ -124,7 +124,7 @@ export default function StatsCTASection() {
             "
           >
 
-            <h2 className="max-w-5xl text-2xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-5xl text-2xl font-bold leading-tight md:text-4xl lg:text-5xl">
               Ready to Supercharge{" "}
               <span className="text-cyan-400">
                 Your Data?

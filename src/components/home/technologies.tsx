@@ -39,7 +39,7 @@ export default function Technologies() {
 
           {/* HEADING */}
           <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl">
+            <h2 className="text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl">
               Leveraging the Best Technologies to
               <br />
               <span className="text-cyan-400">

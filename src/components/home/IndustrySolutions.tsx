@@ -49,7 +49,7 @@ export default function IndustrySolutions() {
         {/* HEADING */}
         <div className="text-center">
 
-          <h2 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-bold leading-tight md:text-4xl lg:text-5xl">
             Industry-Specific{" "}
             <span className="text-cyan-400">
               Data Solutions

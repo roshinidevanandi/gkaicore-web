@@ -32,28 +32,58 @@ export default function RegisterSection() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-    const requiredFields: (keyof FormState)[] = [
-      "name",
-      "email",
-      "phone",
-      "role",
-      "qualification",
-      "course",
-    ];
+  const requiredFields: (keyof FormState)[] = [
+    "name",
+    "email",
+    "phone",
+    "role",
+    "qualification",
+    "course",
+  ];
 
-    const isValid = requiredFields.every((key) => form[key]);
+  const isValid = requiredFields.every((key) => form[key]);
 
-    if (!isValid) {
-      alert("Please fill all required fields");
-      return;
-    }
+  if (!isValid) {
+    alert("Please fill all required fields");
+    return;
+  }
 
-    console.log("Form Data:", form);
-    alert("Registered Successfully!");
-  };
+  try {
+
+    const response = await fetch("http://localhost:3000/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+        fullname: form.name,
+        email: form.email,
+        phone: form.phone,
+        role: form.role,
+        qualification: form.qualification,
+        course: form.course,
+        aim: form.message,
+      }),
+    });
+
+    const data = await response.json();
+
+    console.log(data);
+
+    alert(data.message);
+
+  } catch (error) {
+
+    console.log(error);
+
+    alert("Something went wrong");
+
+  }
+};
 
   return (
     <section id="register" className="bg-[#0b1220] text-white py-20 px-4">
@@ -130,7 +160,7 @@ export default function RegisterSection() {
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="px-8 py-3 rounded-full bg-cyan-500 hover:bg-cyan-600 transition"
+                  className="px-8 py-3 cursor-pointer rounded-full bg-cyan-500 hover:bg-cyan-600 transition"
                 >
                   Register
                 </button>

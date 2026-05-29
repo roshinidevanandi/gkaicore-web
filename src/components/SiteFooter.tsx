@@ -7,12 +7,8 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-4">
         <div className="md:col-span-1">
           <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[image:var(--gradient-accent)] font-display text-lg font-bold text-primary-foreground">
-              GK
-            </div>
             <div className="leading-tight">
-              <div className="font-display text-base font-bold">GK</div>
-              <div className="-mt-1 text-xs text-primary">AI Core</div>
+                <img className="h-16 w-auto" src="/logos/ailabs-logo.png"/>
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
@@ -38,7 +34,7 @@ export function SiteFooter() {
         <div>
           <h4 className="mb-4 text-sm font-semibold text-foreground">Solutions</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/services" className="hover:text-primary">All Services</Link></li>
+            <li><Link to="/services" search={{ heading: "Data Engineering" }} className="hover:text-primary">All Services</Link></li>
             <li><Link to="/bootcamp" className="hover:text-primary">Bootcamp</Link></li>
           </ul>
         </div>

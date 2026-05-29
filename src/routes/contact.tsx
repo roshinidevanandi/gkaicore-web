@@ -18,6 +18,24 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [form,setForm]=useState({
+    name:"",
+    email:"",
+    company:"",
+    message:""
+  })
+  const handleChange = (
+  e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+) => {
+
+  const { name, value } = e.target
+
+  setForm((prev) => ({
+    ...prev,
+    [name]: value
+  }))
+
+}
 
   return (
     <div>
@@ -132,14 +150,31 @@ function Contact() {
             backdrop-blur-md
             lg:col-span-2
           "
-          onSubmit={(e) => {
+          onSubmit={async(e) => {
             e.preventDefault();
-            setSent(true);
+            try{
+              const response=await fetch("http://localhost:3000/contact",{
+                method:"POST",
+                headers:{
+                  "Content-Type":"application/json"
+                },
+                body:JSON.stringify(form)
+              })
+              const data=await response.json()
+              alert(data.message)
+              setSent(true)
+            }catch(error){
+              console.log(error)
+              alert("Something Went Wrong")
+            }
           }}
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <input
               required
+              name="name"
+              value={form.name}
+              onChange={handleChange}
               placeholder="Your Name"
               className="
                 rounded-xl
@@ -160,6 +195,9 @@ function Contact() {
             <input
               required
               type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
               placeholder="Your Email"
               className="
                 rounded-xl
@@ -179,6 +217,9 @@ function Contact() {
           </div>
 
           <input
+            name="company"
+            value={form.company}
+            onChange={handleChange}
             placeholder="Company Name"
             className="
               mt-5
@@ -201,6 +242,9 @@ function Contact() {
           <textarea
             required
             rows={6}
+            name="message"
+            value={form.message}
+            onChange={handleChange}
             placeholder="Tell us about your project..."
             className="
               mt-5
@@ -224,6 +268,7 @@ function Contact() {
             type="submit"
             className="
               mt-6
+              cursor-pointer
               inline-flex
               items-center
               justify-center
